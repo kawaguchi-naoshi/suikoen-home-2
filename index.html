@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>寸又峡温泉 翠紅苑 ホームページ構成案2</title>
+<style>
+  :root{
+    --ink:#1C2B2B;
+    --emerald:#2E7D6B;
+    --emerald-deep:#1F5C4E;
+    --emerald-pale:#E7F1ED;
+    --cream:#F6F1E7;
+    --paper:#FBF8F1;
+    --sumi:#4A4744;
+    --crimson:#7A2E2E;
+    --line:#D9D2C2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--sumi);
+    background:var(--paper);
+  }
+  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  /* ===== 構成案メタ情報バー ===== */
+  .note-bar{
+    background:var(--ink);
+    color:#fff;
+    text-align:center;
+    padding:10px 16px;
+    font-size:13px;
+    line-height:1.7;
+  }
+  .note-bar strong{color:#9fd6c5;}
+
+  /* ===== サイトヘッダー ===== */
+  header.site{
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .header-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--ink);color:#9fd6c5;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;letter-spacing:0.05em;flex-shrink:0;
+  }
+  .brand-text .name{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:0.06em;}
+  .brand-text .sub{font-size:11px;color:var(--emerald-deep);letter-spacing:0.08em;}
+  nav.gnav{display:flex;gap:6px;flex-wrap:wrap;}
+  nav.gnav a{
+    color:var(--ink);text-decoration:none;font-size:14.5px;
+    padding:10px 14px;border-radius:4px;white-space:nowrap;
+  }
+  nav.gnav a:hover{background:rgba(46,125,107,0.1);}
+  .header-cta{display:flex;gap:8px;flex-shrink:0;}
+  .btn-reserve{
+    background:var(--crimson);color:#fff;padding:11px 20px;border-radius:3px;
+    font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;letter-spacing:0.03em;
+  }
+  @media (max-width:980px){
+    nav.gnav{display:none;}
+  }
+
+  .section-inner{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .design-note{
+    background:var(--emerald-pale);
+    border-left:3px solid var(--emerald);
+    padding:12px 16px;
+    font-size:12.5px;
+    color:var(--emerald-deep);
+    line-height:1.8;
+    border-radius:0 4px 4px 0;
+    margin-top:18px;
+  }
+  .design-note b{color:var(--ink);}
+  .tag{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    padding:2px 9px;
+    border-radius:20px;
+    margin-left:8px;
+    vertical-align:middle;
+  }
+  .tag-keep{background:#E3EFE9;color:var(--emerald-deep);}
+  .tag-adjust{background:#FBEADB;color:#9a5a1f;}
+  .tag-new{background:#E4ECF6;color:#2f5c9a;}
+
+  /* ===== ヒーロー：静止画フルブリード(構成案1の動画3本スライダーとの差別化) ===== */
+  .hero{
+    position:relative;
+    height:78vh;
+    min-height:520px;
+    max-height:760px;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-photo-label{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(28,43,43,0.15) 0%, rgba(28,43,43,0.55) 75%, rgba(28,43,43,0.78) 100%),
+      repeating-linear-gradient(135deg, #234138, #234138 18px, #1c3530 18px, #1c3530 36px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:rgba(255,255,255,0.55);
+    font-size:13px;
+    text-align:center;
+    padding:20px;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px 64px;
+    color:#fff;
+    text-align:center;
+  }
+  .hero-eyebrow{
+    font-size:13px;letter-spacing:0.18em;color:#cfe9de;margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:44px;line-height:1.4;margin:0 0 20px;
+    letter-spacing:0.04em;
+    text-shadow:0 2px 18px rgba(0,0,0,0.35);
+  }
+  .hero p{
+    font-size:14.5px;line-height:2;margin:0 auto 28px;max-width:520px;
+    color:#f0ece1;
+  }
+  .hero-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .hero-btn{
+    display:inline-block;padding:13px 28px;border-radius:3px;font-size:14px;
+    font-weight:700;text-decoration:none;letter-spacing:0.03em;
+  }
+  .hero-btn.primary{background:var(--crimson);color:#fff;}
+  .hero-btn.ghost{background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.55);}
+  @media (max-width:760px){
+    .hero{height:auto;min-height:540px;padding-top:40px;}
+    .hero h1{font-size:30px;}
+  }
+
+  /* ===== 予約バー ===== */
+  .booking-bar{background:var(--ink);padding:18px 0;}
+  .booking-inner{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .booking-badge{color:#9fd6c5;font-size:12.5px;letter-spacing:0.04em;flex-shrink:0;}
+  .booking-form{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .booking-form .field{
+    background:rgba(255,255,255,0.08);color:#fff;font-size:12.5px;
+    padding:9px 14px;border-radius:3px;
+  }
+  .booking-form .field .label{color:#9fd6c5;margin-right:6px;}
+  .btn-search{
+    background:var(--emerald);color:#fff;border:none;padding:10px 22px;
+    border-radius:3px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .booking-links{display:flex;gap:18px;font-size:12.5px;}
+  .booking-links a{color:#cfe9de;text-decoration:none;}
+  @media (max-width:760px){
+    .booking-inner{flex-direction:column;align-items:flex-start;}
+  }
+
+  /* ===== セクション共通 ===== */
+  .section-head{margin-bottom:36px;}
+  .eyebrow{
+    display:block;font-size:12px;letter-spacing:0.18em;color:var(--emerald-deep);
+    font-weight:700;margin-bottom:10px;
+  }
+  .section-head h2{font-size:26px;color:var(--ink);margin:0;letter-spacing:0.03em;}
+  .section-lead{font-size:14px;line-height:2;color:var(--sumi);max-width:680px;margin:14px 0 0;}
+
+  /* ===== コンセプト・イントロ(観光ターゲット向け：縦書き風見出し+本文) ===== */
+  .intro{padding:72px 0 56px;background:var(--cream);}
+  .intro-grid{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .intro-vertical{
+    font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    writing-mode:vertical-rl;
+    font-size:22px;
+    color:var(--ink);
+    letter-spacing:0.18em;
+    height:220px;
+    border-right:1px solid var(--line);
+    padding-right:24px;
+  }
+  .intro-body p{font-size:14.5px;line-height:2.1;margin:0 0 16px;}
+  @media (max-width:760px){
+    .intro-grid{grid-template-columns:1fr;}
+    .intro-vertical{writing-mode:horizontal-tb;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:0 0 16px;}
+  }
+
+  /* ===== 観光導線：寸又峡の二大目的地を大きく(観光客ターゲット反映) ===== */
+  .leisure-feature{padding:64px 0;background:var(--paper);}
+  .leisure-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  .leisure-card{position:relative;border-radius:6px;overflow:hidden;height:360px;}
+  .leisure-photo{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.6);font-size:13px;text-align:center;padding:20px;
+  }
+  .leisure-photo.p1{background:repeating-linear-gradient(135deg,#2E7D6B,#2E7D6B 18px,#256a5b 18px,#256a5b 36px);}
+  .leisure-photo.p2{background:repeating-linear-gradient(135deg,#3a5f6e,#3a5f6e 18px,#2f4e5c 18px,#2f4e5c 36px);}
+  .leisure-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.72) 100%);
+  }
+  .leisure-text{position:absolute;left:0;bottom:0;right:0;padding:24px;color:#fff;}
+  .leisure-text .dist{font-size:11.5px;color:#cfe9de;letter-spacing:0.05em;margin-bottom:6px;}
+  .leisure-text h3{font-size:19px;margin:0 0 8px;letter-spacing:0.03em;}
+  .leisure-text p{font-size:12.5px;line-height:1.8;margin:0;color:#eee8da;}
+  @media (max-width:760px){.leisure-grid{grid-template-columns:1fr;}}
+
+  /* ===== ジグザグ・ストーリーテリング(構成案1の3カラムカードとの差別化) ===== */
+  .story{padding:72px 0;background:var(--cream);}
+  .story-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+    padding:40px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .story-row:last-child{border-bottom:none;}
+  .story-row.reverse .story-photo{order:2;}
+  .story-row.reverse .story-text{order:1;}
+  .story-photo{
+    height:280px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.6);font-size:13px;text-align:center;padding:16px;
+  }
+  .story-photo.s1{background:repeating-linear-gradient(135deg,#1C2B2B,#1C2B2B 18px,#142020 18px,#142020 36px);}
+  .story-photo.s2{background:repeating-linear-gradient(135deg,#7A2E2E,#7A2E2E 18px,#642424 18px,#642424 36px);}
+  .story-photo.s3{background:repeating-linear-gradient(135deg,#2E7D6B,#2E7D6B 18px,#256a5b 18px,#256a5b 36px);}
+  .story-num{font-size:12px;color:var(--emerald-deep);letter-spacing:0.1em;font-weight:700;margin-bottom:10px;}
+  .story-text h3{font-size:20px;color:var(--ink);margin:0 0 14px;letter-spacing:0.02em;}
+  .story-text p{font-size:13.5px;line-height:2;color:var(--sumi);margin:0 0 18px;}
+  .story-link{
+    display:inline-block;font-size:13px;color:var(--emerald-deep);text-decoration:none;
+    border-bottom:1px solid var(--emerald-deep);padding-bottom:2px;
+  }
+  @media (max-width:760px){
+    .story-row, .story-row.reverse{grid-template-columns:1fr;}
+    .story-row.reverse .story-photo{order:1;}
+    .story-row.reverse .story-text{order:2;}
+  }
+
+  /* ===== プラン ===== */
+  .plans{padding:72px 0;background:var(--paper);}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .plan-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+  .plan-photo{
+    height:160px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.6);font-size:12px;text-align:center;padding:12px;
+    background:repeating-linear-gradient(135deg,#4A4744,#4A4744 16px,#3e3b38 16px,#3e3b38 32px);
+  }
+  .plan-body{padding:20px 22px;}
+  .plan-body .price{font-size:12px;color:var(--crimson);font-weight:700;margin-bottom:8px;}
+  .plan-body h4{font-size:15.5px;margin:0 0 10px;color:var(--ink);}
+  .plan-body p{font-size:12.5px;line-height:1.8;color:var(--sumi);margin:0 0 14px;}
+  @media (max-width:900px){.plan-grid{grid-template-columns:1fr;}}
+
+  /* ===== 旅館について(帯型・横長カードでお知らせ/FAQ動線) ===== */
+  .about-band{padding:64px 0;background:var(--ink);color:#f0ece1;}
+  .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:start;}
+  .about-grid h2{font-size:24px;margin:0 0 16px;letter-spacing:0.03em;color:#fff;}
+  .about-grid p{font-size:13.5px;line-height:2;color:#cfcac0;margin:0 0 16px;}
+  .about-links{display:flex;flex-direction:column;gap:10px;}
+  .about-links a{
+    display:flex;justify-content:space-between;align-items:center;
+    background:rgba(255,255,255,0.06);padding:14px 18px;border-radius:4px;
+    color:#fff;text-decoration:none;font-size:13.5px;
+  }
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ===== アクセス(周辺・観光に統合された旨を明記) ===== */
+  .access{padding:64px 0;background:var(--cream);}
+  .access-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .access-map{
+    height:280px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:#9b9388;font-size:13px;background:#EFE9DA;border:1px solid var(--line);
+  }
+  .access-list{list-style:none;margin:0;padding:0;}
+  .access-list li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .access-list li .k{width:90px;flex-shrink:0;color:var(--emerald-deep);font-weight:700;}
+  @media (max-width:760px){.access-grid{grid-template-columns:1fr;}}
+
+  /* ===== 交通情報バー(現行サイトの「道路 工事あり」「バス代行運転」等を復元) ===== */
+  .info-bar{background:#EFE9DA;border-bottom:1px solid var(--line);padding:11px 0;}
+  .info-bar-inner{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .info-bar-label{font-size:12px;font-weight:700;color:var(--ink);flex-shrink:0;}
+  .info-bar-items{display:flex;gap:18px;flex-wrap:wrap;flex:1;}
+  .info-bar-items span{font-size:12px;display:flex;align-items:center;gap:5px;}
+  .info-bar-items span::before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block;}
+  .info-bar-items span.ok::before{background:var(--emerald);}
+  .info-bar-items span.warn::before{background:#c8862e;}
+  .info-bar-more{font-size:12px;color:var(--emerald-deep);text-decoration:none;flex-shrink:0;border-bottom:1px solid var(--emerald-deep);}
+  @media (max-width:760px){.info-bar-inner{flex-direction:column;align-items:flex-start;}}
+
+  /* ===== 7日間天気予報 ===== */
+  .weather-section{background:var(--paper);padding:28px 0 32px;border-bottom:1px solid var(--line);}
+  .weather-head{
+    max-width:1180px;margin:0 auto 16px;padding:0 24px;
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .weather-head h3{font-size:15px;margin:0;color:var(--ink);}
+  .weather-head .src{font-size:11px;color:#9b9388;}
+  .weather-grid{
+    max-width:1180px;margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+  }
+  .weather-card{
+    background:#fff;border:1px solid var(--line);border-radius:6px;
+    padding:14px 8px;text-align:center;
+  }
+  .weather-card.today{border-color:var(--emerald);background:var(--emerald-pale);}
+  .weather-card .d-label{font-size:12px;font-weight:700;color:var(--ink);}
+  .weather-card .d-date{font-size:10.5px;color:#9b9388;margin-bottom:6px;}
+  .weather-card .icon{font-size:22px;margin-bottom:4px;}
+  .weather-card .pop{font-size:11px;color:#3a78b0;margin-bottom:4px;}
+  .weather-card .temps{font-size:12px;}
+  .weather-card .high{color:var(--crimson);font-weight:700;}
+  .weather-card .low{color:#5a7d99;}
+  @media (max-width:760px){.weather-grid{grid-template-columns:repeat(4,1fr);}}
+  @media (max-width:480px){.weather-grid{grid-template-columns:repeat(3,1fr);}}
+
+  /* ===== Instagram埋め込み ===== */
+  .insta-section{padding:64px 0;background:var(--paper);}
+  .insta-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px;}
+  .insta-head .handle{font-size:13px;color:var(--emerald-deep);text-decoration:none;border-bottom:1px solid var(--emerald-deep);}
+  .insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+  .insta-tile{
+    aspect-ratio:1/1;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,0.6);font-size:11px;text-align:center;padding:8px;
+    background:repeating-linear-gradient(135deg,#8a7e63,#8a7e63 14px,#75694f 14px,#75694f 28px);
+  }
+  @media (max-width:900px){.insta-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:480px){.insta-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* ===== Googleストリートビュー(アクセス内) ===== */
+  .streetview-block{
+    height:220px;border-radius:6px;margin-bottom:24px;
+    display:flex;align-items:center;justify-content:center;
+    color:#9b9388;font-size:13px;background:#E3E8E4;border:1px solid var(--line);
+  }
+
+  /* ===== フッター ===== */
+  footer{background:var(--ink);color:#cfcac0;padding:40px 0 28px;}
+  .footer-inner{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px;font-size:13px;}
+  .footer-links a{color:#cfcac0;text-decoration:none;}
+  .footer-copy{font-size:11.5px;color:#8d877c;}
+</style>
+</head>
+<body>
+
+<div class="note-bar">
+  これは<strong>構成案2(レイアウト確認用ワイヤーフレーム)</strong>です。写真・配色・文章は仮のものです。<br>
+  構成案1との違い：ヒーローを静止画フルブリードに変更／3カラムカードではなくジグザグ型のストーリーテリングで「5つの魅力」を表現／観光導線(夢の吊橋・奥大井湖上駅)をホーム上部に配置<br>
+  今回追加：交通情報バー／7日間天気予報／Instagram埋め込み／Googleストリートビュー　※すべて現行サイトにあった要素を一旦全て搭載。クライアントとの相談で取捨選択する想定です。
+</div>
+
+<!-- ===================== ヘッダー ===================== -->
+<header class="site">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">翠紅苑</div>
+      <div class="brand-text">
+        <div class="name mincho">翠紅苑</div>
+        <div class="sub">寸又峡温泉</div>
+      </div>
+    </div>
+    <nav class="gnav">
+      <a href="#stay-plan">宿泊・プラン</a>
+      <a href="#room">お部屋</a>
+      <a href="#meal-onsen">料理・温泉</a>
+      <a href="#leisure">周辺・観光</a>
+      <a href="#about">翠紅苑について</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn-reserve" href="#booking">空室／予約</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ヒーロー：静止画フルブリード ===================== -->
+<div class="hero">
+  <div class="hero-photo-label">[ ヒーロー写真：夢のつり橋から望むエメラルドグリーンの渓谷(静止画・1枚構成) ]</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">SUNMATA ONSEN｜寸又峡温泉</div>
+    <h1 class="mincho">渓谷の色に、ただ浸る。</h1>
+    <p>夢のつり橋、奥大井湖上駅。大井川鐵道の終着に広がる秘境で、エメラルドグリーンの渓谷と美女づくりの湯に出会う一軒宿。</p>
+    <div class="hero-cta-row">
+      <a class="hero-btn primary" href="#booking">空室を見る</a>
+      <a class="hero-btn ghost" href="#leisure">観光の楽しみ方を見る</a>
+    </div>
+  </div>
+</div>
+<div class="section-inner">
+  <div class="design-note">
+    <b>設計メモ(ヒーロー)：</b>構成案1は動画3本の自動切替スライダーでしたが、本案ではSWELL標準の「フルワイドメインビジュアル(静止画1枚)」機能のみで構成し、実装コスト・読み込み速度を優先しています。CTAを2つ用意し、予約導線と観光導線(周辺・観光ページ)の両方を初見で提示します。
+  </div>
+</div>
+
+<!-- ===================== 予約バー ===================== -->
+<div class="booking-bar" id="booking">
+  <div class="booking-inner">
+    <div class="booking-badge">ベストレート保証｜公式サイトが一番お得です</div>
+    <div class="booking-form">
+      <div class="field"><span class="label">宿泊日</span>2026/04/01</div>
+      <div class="field"><span class="label">人数</span>2名様</div>
+      <button class="btn-search">空室検索</button>
+    </div>
+    <div class="booking-links">
+      <a href="#stay-plan">宿泊プラン一覧</a>
+      <a href="#">空室カレンダー</a>
+      <a href="#">予約確認・キャンセル</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 交通情報バー(現行サイトより復元) ===================== -->
+<div class="info-bar">
+  <div class="info-bar-inner">
+    <span class="info-bar-label">交通情報</span>
+    <div class="info-bar-items">
+      <span class="ok">道路：通行可</span>
+      <span class="warn">工事あり：一部区間で片側交互通行</span>
+      <span class="ok">大井川鐵道：通常運行</span>
+      <span class="warn">バス代行運転：一部区間で実施中</span>
+      <span class="ok">遊歩道：規制なし</span>
+    </div>
+    <a class="info-bar-more" href="#access-note">詳細 &gt;</a>
+  </div>
+</div>
+
+<!-- ===================== 7日間天気予報(現行サイトより復元) ===================== -->
+<div class="weather-section">
+  <div class="weather-head">
+    <h3>寸又峡温泉 ／ 7日間天気予報</h3>
+    <span class="src">気温℃ 風速m/s 降水確率%</span>
+  </div>
+  <div class="weather-grid">
+    <div class="weather-card today">
+      <div class="d-label">今日</div><div class="d-date">4/2</div>
+      <div class="icon">☁</div><div class="pop">30%</div>
+      <div class="temps"><span class="high">16°</span> / <span class="low">8°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">木</div><div class="d-date">4/3</div>
+      <div class="icon">☁</div><div class="pop">80%</div>
+      <div class="temps"><span class="high">13°</span> / <span class="low">9°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">金</div><div class="d-date">4/4</div>
+      <div class="icon">☔</div><div class="pop">70%</div>
+      <div class="temps"><span class="high">12°</span> / <span class="low">8°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">土</div><div class="d-date">4/5</div>
+      <div class="icon">⛅</div><div class="pop">40%</div>
+      <div class="temps"><span class="high">15°</span> / <span class="low">7°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">日</div><div class="d-date">4/6</div>
+      <div class="icon">☀</div><div class="pop">10%</div>
+      <div class="temps"><span class="high">18°</span> / <span class="low">6°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">月</div><div class="d-date">4/7</div>
+      <div class="icon">☀</div><div class="pop">10%</div>
+      <div class="temps"><span class="high">19°</span> / <span class="low">7°</span></div>
+    </div>
+    <div class="weather-card">
+      <div class="d-label">火</div><div class="d-date">4/8</div>
+      <div class="icon">⛅</div><div class="pop">30%</div>
+      <div class="temps"><span class="high">17°</span> / <span class="low">8°</span></div>
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="design-note">
+      <b>設計メモ：</b>現行サイトの天気予報ウィジェットを復元。外部APIを使ったコンポーネントのため、気象庁API等と連携したカスタムブロック／ショートコードとしてClaude Codeで実装する想定です。
+    </div>
+  </div>
+</div>
+
+<!-- ===================== コンセプト・イントロ(縦書き見出し) ===================== -->
+<section class="intro">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-vertical mincho">渓谷に抱かれる宿</div>
+      <div class="intro-body">
+        <p>南アルプスの麓、大井川鐵道の終着駅からほど近く。夢のつり橋を渡れば、目の前にエメラルドグリーンに輝くダム湖が広がります。翠紅苑は、その渓谷美のすぐそばに昭和37年から店を構える一軒宿です。</p>
+        <p>「美女づくりの湯」と呼ばれるとろりとした温泉と、地産の食材を活かした和会席料理。観光で疲れた一日の終わりに、何もしない贅沢な時間をお過ごしください。</p>
+        <div class="design-note">
+          <b>設計メモ：</b>構成案1は「コンセプト」セクションを横書きの中央集約レイアウトで配置していましたが、本案では見出しを縦書きにし、和の旅館らしい余白の効いた左右分割レイアウトに変更しています。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 観光導線：二大目的地を大きく(観光客ターゲット反映) ===================== -->
+<section class="leisure-feature" id="leisure">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">SIGHTSEEING</span>
+      <h2 class="mincho">寸又峡へ訪れたら<span class="tag tag-new">観光客向け新設</span></h2>
+      <p class="section-lead">観光目的でのご来訪が多い寸又峡。代表的な2つの目的地を、ホームページの早い段階でご案内します。</p>
+    </div>
+    <div class="leisure-grid">
+      <div class="leisure-card">
+        <div class="leisure-photo p1">[ 写真：夢のつり橋 ]</div>
+        <div class="leisure-overlay"></div>
+        <div class="leisure-text">
+          <div class="dist">宿から徒歩約15分</div>
+          <h3 class="mincho">夢のつり橋</h3>
+          <p>大間ダム湖に架かる吊り橋。エメラルドグリーンの湖面と渓谷を一望できる、寸又峡随一の景勝地です。</p>
+        </div>
+      </div>
+      <div class="leisure-card">
+        <div class="leisure-photo p2">[ 写真：奥大井湖上駅 ]</div>
+        <div class="leisure-overlay"></div>
+        <div class="leisure-text">
+          <div class="dist">大井川鐵道で約40分</div>
+          <h3 class="mincho">奥大井湖上駅</h3>
+          <p>湖に浮かぶ秘境駅として知られる絶景スポット。大井川鐵道沿線をめぐるモデルコースの目的地にも。</p>
+        </div>
+      </div>
+    </div>
+    <div class="design-note">
+      <b>設計メモ：</b>構成案1ではこの観光導線はページ後半でしたが、「観光目的の見込み客をターゲットにする」という方針に合わせ、本案ではコンセプト紹介の直後＝ページ上部に移動しました。詳細は周辺・観光ページ内の「夢の吊橋 完全ガイド」「モデルコース(晴れ／雨)」へ誘導します。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Instagram埋め込み(現行サイトより復元) ===================== -->
+<section class="insta-section">
+  <div class="section-inner">
+    <div class="insta-head">
+      <div>
+        <span class="eyebrow">INSTAGRAM</span>
+        <h2 class="mincho" style="font-size:22px;margin:0;">最新の様子</h2>
+      </div>
+      <a class="handle" href="#" target="_blank" rel="noopener">@suikoen_official をフォロー &gt;</a>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-tile">[ IG投稿1 ]</div>
+      <div class="insta-tile">[ IG投稿2 ]</div>
+      <div class="insta-tile">[ IG投稿3 ]</div>
+      <div class="insta-tile">[ IG投稿4 ]</div>
+      <div class="insta-tile">[ IG投稿5 ]</div>
+      <div class="insta-tile">[ IG投稿6 ]</div>
+    </div>
+    <div class="design-note">
+      <b>設計メモ：</b>現行サイトのInstagram埋め込みを復元。SWELL標準のSNS埋め込み機能、またはInstagram公式の埋め込みコード／プラグイン経由での実装を想定しています。投稿が更新されるたびに自動反映される形が望ましいです。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ジグザグ・ストーリーテリング：宿の魅力 ===================== -->
+<section class="story">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">SUIKOEN'S STORY</span>
+      <h2 class="mincho">翠紅苑の、過ごし方<span class="tag tag-adjust">「宿の魅力」「過ごし方」をホームに統合</span></h2>
+      <p class="section-lead">独立ページだった「宿の魅力」はここに統合し、お部屋・料理・温泉の各ページへの入口として機能させます。</p>
+    </div>
+
+    <div class="story-row">
+      <div class="story-photo s1">[ 写真：美女づくりの湯・露天風呂 ]</div>
+      <div class="story-text">
+        <div class="story-num">01 ｜ 温泉</div>
+        <h3 class="mincho">美女づくりの湯</h3>
+        <p>とろりとした湯ざわりが肌をやさしく包む、寸又峡温泉。男女別の内湯に加え、貸切風呂もご用意しています。観光で歩いた一日の終わりに、ゆっくりと湯につかる時間を。</p>
+        <a class="story-link" href="#meal-onsen">料理・温泉をみる &gt;</a>
+      </div>
+    </div>
+
+    <div class="story-row reverse">
+      <div class="story-photo s2">[ 写真：和会席料理 ]</div>
+      <div class="story-text">
+        <div class="story-num">02 ｜ 料理</div>
+        <h3 class="mincho">山里の恵みを、四季で味わう</h3>
+        <p>地元・川根の茶や山菜、大井川の鮎など、土地の恵みを生かした和会席料理。季節ごとに表情を変える献立を、落ち着いた個室や食事処でお楽しみいただけます。</p>
+        <a class="story-link" href="#meal-onsen">料理・温泉をみる &gt;</a>
+      </div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-photo s3">[ 写真：館内ロビー・客室 ]</div>
+      <div class="story-text">
+        <div class="story-num">03 ｜ お部屋</div>
+        <h3 class="mincho">昭和37年から続く、懐かしい館内</h3>
+        <p>開業から大切に手入れを続けてきた、レトロで落ち着いた佇まいの館内。和室を中心に、観光の拠点としても、何もしない静養の場としてもくつろげるお部屋をご用意しています。</p>
+        <a class="story-link" href="#room">お部屋をみる &gt;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== プラン ===================== -->
+<section class="plans" id="stay-plan">
+  <div class="section-head section-inner">
+    <span class="eyebrow">STAY PLAN</span>
+    <h2 class="mincho">宿泊プラン</h2>
+    <p class="section-lead">日帰りランチ・入浴のみのプランも、こちらの宿泊・プランページ内でご案内します。</p>
+  </div>
+  <div class="section-inner">
+    <div class="plan-grid">
+      <div class="plan-card">
+        <div class="plan-photo">[ 写真：和会席料理プラン ]</div>
+        <div class="plan-body">
+          <div class="price">1泊2食付 ￥18,000〜</div>
+          <h4>スタンダード和会席プラン</h4>
+          <p>地産の食材を生かした和会席料理と、美女づくりの湯を満喫する基本プラン。</p>
+          <a class="story-link" href="#">プラン詳細 &gt;</a>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-photo">[ 写真：観光モデルコース ]</div>
+        <div class="plan-body">
+          <div class="price">1泊2食付 ￥21,000〜</div>
+          <h4>夢のつり橋・観光満喫プラン</h4>
+          <p>夢のつり橋や奥大井湖上駅をめぐるモデルコース付き。観光目的のお客様向けプランです。</p>
+          <a class="story-link" href="#">プラン詳細 &gt;</a>
+        </div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-photo">[ 写真：日帰りランチ・入浴 ]</div>
+        <div class="plan-body">
+          <div class="price">日帰り ￥3,500〜<span class="tag tag-adjust">日帰り利用を統合</span></div>
+          <h4>日帰りランチ・入浴プラン</h4>
+          <p>ランチのみ、入浴のみのご利用はこちら。宿泊・プランページ内の1メニューとしてご案内します。</p>
+          <a class="story-link" href="#">プラン詳細 &gt;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 翠紅苑について(帯型レイアウト) ===================== -->
+<section class="about-band" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <span class="eyebrow" style="color:#9fd6c5;">ABOUT SUIKOEN</span>
+        <h2 class="mincho">翠紅苑について</h2>
+        <p>昭和37年の開業以来、寸又峡の渓谷とともに歩んできた一軒宿。施設概要やお客様の声、宿としてのこだわりをこちらのページでご紹介します。アクセス情報も「周辺・観光」ページに統合してご案内します。</p>
+        <a class="story-link" href="#" style="color:#9fd6c5;border-color:#9fd6c5;">翠紅苑についてもっと見る &gt;</a>
+      </div>
+      <div class="about-links">
+        <a href="#">よくある質問<span>&gt;</span></a>
+        <a href="#">お知らせ<span class="tag tag-new" style="margin-left:0;">新規構築</span></a>
+        <a href="#">宿泊規約／プライバシーポリシー<span>&gt;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== アクセス(周辺・観光ページ内に統合の旨を明示) ===================== -->
+<section class="access" id="access-note">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="eyebrow">ACCESS</span>
+      <h2 class="mincho">アクセス<span class="tag tag-adjust">周辺・観光に統合</span></h2>
+      <p class="section-lead">独立した「アクセス」項目はナビからなくし、周辺・観光ページ内の1セクションとして案内します。ホーム下部には簡易情報のみ抜粋表示します。</p>
+    </div>
+    <div class="streetview-block">[ Googleストリートビュー：館内入口(iframe埋め込み想定) ]</div>
+    <div class="access-grid">
+      <div class="access-map">[ 地図エリア(Googleマップ埋め込み想定) ]</div>
+      <ul class="access-list">
+        <li><span class="k">お車</span>新静岡ICから約100分</li>
+        <li><span class="k">電車</span>大井川鐵道 千頭駅よりバス約60分</li>
+        <li><span class="k">バス</span>千頭駅前から「寸又峡温泉」行き</li>
+        <li><span class="k">詳細</span><a class="story-link" href="#leisure">周辺・観光ページで見る &gt;</a></li>
+      </ul>
+    </div>
+    <div class="design-note">
+      <b>設計メモ：</b>館内入口のGoogleストリートビューは現行サイトから復元(iframe埋め込み)。道路状況・運行情報(大井川鐵道の運休情報など)へのリンクは上部の交通情報バーと連動させる想定です。
+    </div>
+  </div>
+</section>
+
+<!-- ===================== フッター ===================== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="#stay-plan">宿泊・プラン</a>
+      <a href="#room">お部屋</a>
+      <a href="#meal-onsen">料理・温泉</a>
+      <a href="#leisure">周辺・観光</a>
+      <a href="#about">翠紅苑について</a>
+      <a href="#">よくある質問</a>
+      <a href="#">お知らせ</a>
+      <a href="#">宿泊規約／プライバシーポリシー</a>
+    </div>
+    <div class="footer-copy">&copy; 寸又峡温泉 翠紅苑　※本ページは構成案2(レイアウト確認用)です</div>
+  </div>
+</footer>
+
+</body>
+</html>
